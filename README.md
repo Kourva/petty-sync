@@ -1,2 +1,2 @@
-# follow-ratio
-Automatically fetches and syncs the followers following to make the ratio almost same
+# Petty Sync
+A stateful GitHub Actions engine that tracks follower changes, unfollows "traitors," and logs the history for future analysis.
