@@ -1,0 +1,18 @@
+[project]
+name = "petty-sync"
+version = "0.1.0"
+description = "Async GitHub follower sync engine (stdlib only)"
+requires-python = ">=3.15"
+dependencies = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "ASYNC"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

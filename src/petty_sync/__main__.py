@@ -1,0 +1,28 @@
+"""Allow `python -m petty_sync` execution."""
+
+import asyncio
+import sys
+
+from petty_sync.config import Config
+from petty_sync.sync import run_sync
+
+
+def main() -> int:
+    try:
+        config = Config.from_env()
+    except ValueError as e:
+        print(f"[error] {e}", file=sys.stderr)
+        return 1
+
+    result = asyncio.run(run_sync(config))
+
+    print("\n=== Summary ===")
+    print(f"Previous followers : {result.previous_count}")
+    print(f"Current followers  : {result.current_count}")
+    print(f"Traitors unfollowed: {len(result.unfollowed)}")
+    print(f"New followers      : {len(result.new_followers)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
