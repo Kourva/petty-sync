@@ -1,0 +1,96 @@
+name: Batch Unfollow Non-Followers
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max users to unfollow this run"
+        required: false
+        default: "200"
+        type: string
+      dry_run:
+        description: "Preview only (true/false)"
+        required: false
+        default: "false"
+        type: string
+
+concurrency:
+  group: unfollow-batch
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  unfollow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.15"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Show current state
+        run: |
+          echo "=== Current non_followers.json ==="
+          if [ -f data/non_followers.json ]; then
+            python -c "import json; d=json.load(open('data/non_followers.json')); print(f'Count: {len(d)}')"
+          else
+            echo "File not found."
+          fi
+
+      - name: Run batch unfollow
+        env:
+          USER_PAT: ${{ secrets.USER_PAT }}
+          PYTHONPATH: src
+          REQUEST_DELAY: "2.0"
+          LIMIT: ${{ inputs.limit }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          python - <<'EOF'
+          import asyncio, os
+          from petty_sync.config import Config
+          from petty_sync.sync import unfollow_batch
+
+          config = Config.from_env()
+          limit = int(os.environ.get("LIMIT", "200"))
+          dry = os.environ.get("DRY_RUN", "false").lower() == "true"
+
+          if dry:
+              from petty_sync.sync import StateStore, NON_FOLLOWERS_FILE
+              store = StateStore(config.data_dir)
+              users = sorted(store.load(NON_FOLLOWERS_FILE))[:limit]
+              print(f"[dry-run] Would unfollow {len(users)} users:")
+              for u in users:
+                  print(f"  - {u}")
+          else:
+              asyncio.run(unfollow_batch(config, limit=limit))
+          EOF
+
+      - name: Commit updated list
+        if: ${{ inputs.dry_run != 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/non_followers.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: batch unfollow [skip ci]"
+            git push
+          fi
+
+      - name: Show final state
+        if: always()
+        run: |
+          echo "=== Final non_followers.json ==="
+          if [ -f data/non_followers.json ]; then
+            python -c "import json; d=json.load(open('data/non_followers.json')); print(f'Remaining: {len(d)}')"
+          fi

@@ -90,3 +90,48 @@ async def run_sync(config: Config) -> SyncResult:
     store.save(NON_FOLLOWERS_FILE, set(result.non_followers))
 
     return result
+
+
+async def unfollow_batch(config: Config, limit: int = 200) -> None:
+    """Unfollow a batch of non-followers and update the JSON list."""
+    store = StateStore(config.data_dir)
+    non_followers = store.load(NON_FOLLOWERS_FILE)
+
+    print(f"[batch] Loaded {len(non_followers)} non-followers from {NON_FOLLOWERS_FILE}")
+
+    if not non_followers:
+        print("[batch] Nothing to do. List is empty.")
+        return
+
+    # Take the first N users (sorted for determinism)
+    batch = sorted(non_followers)[:limit]
+    print(f"[batch] Processing {len(batch)} users (limit={limit}):")
+    for i, user in enumerate(batch, 1):
+        print(f"  {i:>3}. {user}")
+
+    print(f"[batch] Unfollowing with {config.request_delay}s delay between requests...")
+
+    client = GitHubClient(config)
+    succeeded: list[str] = []
+    failed: list[str] = []
+
+    for i, username in enumerate(batch, 1):
+        ok = await client.unfollow(username)
+        if ok:
+            succeeded.append(username)
+            print(f"  [{i:>3}/{len(batch)}] ✅ Unfollowed: {username}")
+        else:
+            failed.append(username)
+            print(f"  [{i:>3}/{len(batch)}] ❌ Failed:     {username}")
+        await asyncio.sleep(config.request_delay)
+
+    # Remove successful ones from the saved list
+    remaining = non_followers - set(succeeded)
+    store.save(NON_FOLLOWERS_FILE, remaining)
+
+    print("\n[batch] === Summary ===")
+    print(f"[batch] Attempted : {len(batch)}")
+    print(f"[batch] Succeeded : {len(succeeded)}")
+    print(f"[batch] Failed    : {len(failed)}")
+    print(f"[batch] Remaining : {len(remaining)}")
+    print(f"[batch] File updated: {NON_FOLLOWERS_FILE}")
