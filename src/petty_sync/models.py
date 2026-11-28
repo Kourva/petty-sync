@@ -13,6 +13,8 @@ class SyncResult:
     unfollowed: list[str] = field(default_factory=list)
     failed: list[str] = field(default_factory=list)
     new_followers: list[str] = field(default_factory=list)
+    fans: list[str] = field(default_factory=list)
+    non_followers: list[str] = field(default_factory=list)
 
     @property
     def has_changes(self) -> bool:

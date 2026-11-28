@@ -21,6 +21,8 @@ def main() -> int:
     print(f"Current followers  : {result.current_count}")
     print(f"Traitors unfollowed: {len(result.unfollowed)}")
     print(f"New followers      : {len(result.new_followers)}")
+    print(f"Fans (don't follow back): {len(result.fans)}")
+    print(f"Non-followers (you follow, they don't): {len(result.non_followers)}")
     return 0
 
 
