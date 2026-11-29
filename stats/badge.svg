@@ -6,7 +6,7 @@
   <clipPath id="r"><rect width="240" height="20" rx="3" fill="#fff"/></clipPath>
   <g clip-path="url(#r)">
     <rect width="130" height="20" fill="#555"/>
-    <rect x="130" width="110" height="20" fill="#2ea44f"/>
+    <rect x="130" width="110" height="20" fill="#D71921"/>
     <rect width="240" height="20" fill="url(#s)"/>
   </g>
   <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">

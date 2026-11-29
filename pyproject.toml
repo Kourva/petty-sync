@@ -1,7 +1,7 @@
 [project]
 name = "petty-sync"
 version = "0.1.0"
-description = "Async GitHub follower sync engine (stdlib only)"
+description = "Zero-dependency async GitHub follower sync engine. Track, report, and batch-manage your follower/following ratio with full manual control."
 requires-python = ">=3.15"
 dependencies = []
 

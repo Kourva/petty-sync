@@ -5,6 +5,17 @@ on:
     workflows: ["Petty Sync"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      label_color:
+        description: "Badge label background (hex)"
+        required: false
+        default: "#555"
+        type: string
+      value_color:
+        description: "Badge value background (hex)"
+        required: false
+        default: "#D71921"
+        type: string
 
 concurrency:
   group: stats-report
@@ -33,14 +44,16 @@ jobs:
           USER_PAT: ${{ secrets.USER_PAT }}
           GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
           PYTHONPATH: src
+          BADGE_LABEL_COLOR: ${{ inputs.label_color || '#555' }}
+          BADGE_VALUE_COLOR: ${{ inputs.value_color || '#D71921' }}
         run: python -m petty_sync report
 
       - name: Show generated files
         run: |
-          echo "=== stats/ ==="
+          echo "[*] stats/"
           ls -la stats/
-          echo "--- REPORT.md ---"
-          cat stats/REPORT.md
+          echo "[+] README.md"
+          cat stats/README.md
 
       - name: Commit stats
         run: |

@@ -39,11 +39,11 @@ jobs:
 
       - name: Show current state
         run: |
-          echo "=== Current non_followers.json ==="
+          echo "[*] Current non_followers.json"
           if [ -f data/non_followers.json ]; then
             python -c "import json; d=json.load(open('data/non_followers.json')); print(f'Count: {len(d)}')"
           else
-            echo "File not found."
+            echo "[!] File not found."
           fi
 
       - name: Run batch unfollow
@@ -90,7 +90,7 @@ jobs:
       - name: Show final state
         if: always()
         run: |
-          echo "=== Final non_followers.json ==="
+          echo "[+] Final non_followers.json"
           if [ -f data/non_followers.json ]; then
             python -c "import json; d=json.load(open('data/non_followers.json')); print(f'Remaining: {len(d)}')"
           fi

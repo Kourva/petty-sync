@@ -37,11 +37,11 @@ jobs:
 
       - name: Show current state
         run: |
-          echo "=== Current fans.json ==="
+          echo "[*] Current fans.json"
           if [ -f data/fans.json ]; then
             python -c "import json; d=json.load(open('data/fans.json')); print(f'Count: {len(d)}')"
           else
-            echo "File not found."
+            echo "[!] File not found."
           fi
 
       - name: Run batch follow
@@ -87,7 +87,7 @@ jobs:
       - name: Show final state
         if: always()
         run: |
-          echo "=== Final fans.json ==="
+          echo "[+] Final fans.json"
           if [ -f data/fans.json ]; then
             python -c "import json; d=json.load(open('data/fans.json')); print(f'Remaining: {len(d)}')"
           fi

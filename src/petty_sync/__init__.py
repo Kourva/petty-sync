@@ -1,4 +1,4 @@
-"""Petty Sync — async GitHub follower synchronization engine."""
+"""Petty Sync. async GitHub follower synchronization engine."""
 
 from petty_sync.config import Config
 from petty_sync.models import SyncResult

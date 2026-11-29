@@ -111,7 +111,7 @@ async def unfollow_batch(config: Config, limit: int = 200) -> None:
     remaining = non_followers - set(succeeded)
     store.save(NON_FOLLOWERS_FILE, remaining)
 
-    print("\n[batch] === Summary ===")
+    print("\n[batch] Summary")
     print(f"[batch] Attempted : {len(batch)}")
     print(f"[batch] Succeeded : {len(succeeded)}")
     print(f"[batch] Failed    : {len(failed)}")
@@ -154,7 +154,7 @@ async def follow_batch(config: Config, limit: int = 200) -> None:
     remaining = fans - set(succeeded)
     store.save(FANS_FILE, remaining)
 
-    print("\n[batch] === Summary ===")
+    print("\n[batch] Summary")
     print(f"[batch] Attempted : {len(batch)}")
     print(f"[batch] Succeeded : {len(succeeded)}")
     print(f"[batch] Failed    : {len(failed)}")

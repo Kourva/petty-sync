@@ -20,7 +20,7 @@ def main() -> int:
         return 0
 
     result = asyncio.run(run_sync(config))
-    print("\n=== Summary ===")
+    print("\n[+] Summary")
     print(f"Previous followers : {result.previous_count}")
     print(f"Current followers  : {result.current_count}")
     print(f"Fans (don't follow back): {len(result.fans)}")

@@ -27,7 +27,7 @@ class GitHubClient:
         return self
 
     async def __aexit__(self, *args: object) -> None:
-        # Nothing to close — urllib requests are per-call.
+        # Nothing to close! urllib requests are per-call.
         pass
 
     async def _request(
@@ -95,17 +95,3 @@ class GitHubClient:
         """Follow a user. Returns True on success."""
         status, _, _ = await self._request("PUT", f"/user/following/{username}")
         return status == 204
-
-    async def unfollow_many(self, usernames: list[str]) -> tuple[list[str], list[str]]:
-        """Unfollow multiple users sequentially with a polite delay."""
-        succeeded: list[str] = []
-        failed: list[str] = []
-
-        for name in usernames:
-            if await self.unfollow(name):
-                succeeded.append(name)
-            else:
-                failed.append(name)
-            await asyncio.sleep(self._config.request_delay)
-
-        return succeeded, failed
