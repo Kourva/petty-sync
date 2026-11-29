@@ -71,7 +71,7 @@ You can set them in two ways:
 
 1. **Per run (manual trigger):**<br> When you trigger the **Stats Report** workflow manually, fill in the `label_color` and `value_color` inputs with any hex value (e.g. `#1f6feb` for GitHub blue).
 
-2. **Persistent (recommended):**<br> Add two repository variables under **Settings → Secrets and variables → Actions → Variables**:<br>
+2. **Persistent (recommended):**<br> Add two repository variables under **Settings ➜ Secrets and variables ➜ Actions ➜ Variables**:<br>
     ● `BADGE_LABEL_COLOR`<br>
     ● `BADGE_VALUE_COLOR`<br>
     These apply to both manual runs and automatic runs after a sync. Leave them unset to use the defaults.
