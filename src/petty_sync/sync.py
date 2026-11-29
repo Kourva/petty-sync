@@ -41,7 +41,7 @@ class StateStore:
 
 
 async def run_sync(config: Config) -> SyncResult:
-    """Execute a full sync cycle."""
+    """Fetch followers/following and persist all four lists. No mutations."""
     store = StateStore(config.data_dir)
     result = SyncResult()
 
@@ -54,37 +54,18 @@ async def run_sync(config: Config) -> SyncResult:
     current_following = await client.get_following()
 
     result.current_count = len(current_followers)
-
-    # People who follow you but you don't follow back
     result.fans = sorted(current_followers - current_following)
-
-    # People you follow who don't follow you back
     result.non_followers = sorted(current_following - current_followers)
-
-    if not previous_followers:
-        print(
-            f"[first-run] Saving {len(current_followers)} followers, "
-            f"{len(current_following)} following."
-        )
-        store.save(FOLLOWERS_FILE, current_followers)
-        store.save(FOLLOWING_FILE, current_following)
-        store.save(FANS_FILE, set(result.fans))
-        store.save(NON_FOLLOWERS_FILE, set(result.non_followers))
-        return result
-
     result.traitors = sorted(previous_followers - current_followers)
     result.new_followers = sorted(current_followers - previous_followers)
 
-    if result.traitors:
-        print(f"[traitors] Found {len(result.traitors)}: {result.traitors}")
-        succeeded, failed = await client.unfollow_many(result.traitors)
-        result.unfollowed = succeeded
-        result.failed = failed
-        print(f"[traitors] Unfollowed {len(succeeded)}, failed {len(failed)}")
-    else:
-        print("[traitors] None. Peace prevails. ✌️")
+    print(f"[sync] Followers: {len(current_followers)}")
+    print(f"[sync] Following: {len(current_following)}")
+    print(f"[sync] Fans (they follow you, you don't): {len(result.fans)}")
+    print(f"[sync] Non-followers (you follow, they don't): {len(result.non_followers)}")
+    print(f"[sync] Traitors (unfollowed you since last run): {len(result.traitors)}")
+    print(f"[sync] New followers since last run: {len(result.new_followers)}")
 
-    # Persist all four lists every run
     store.save(FOLLOWERS_FILE, current_followers)
     store.save(FOLLOWING_FILE, current_following)
     store.save(FANS_FILE, set(result.fans))
@@ -136,3 +117,45 @@ async def unfollow_batch(config: Config, limit: int = 200) -> None:
     print(f"[batch] Failed    : {len(failed)}")
     print(f"[batch] Remaining : {len(remaining)}")
     print(f"[batch] File updated: {NON_FOLLOWERS_FILE}")
+
+
+async def follow_batch(config: Config, limit: int = 200) -> None:
+    """Follow a batch of fans (people who follow you but you don't follow back)."""
+    store = StateStore(config.data_dir)
+    fans = store.load(FANS_FILE)
+
+    print(f"[batch] Loaded {len(fans)} fans from {FANS_FILE}")
+
+    if not fans:
+        print("[batch] Nothing to do. List is empty.")
+        return
+
+    batch = sorted(fans)[:limit]
+    print(f"[batch] Processing {len(batch)} users (limit={limit}):")
+    for i, user in enumerate(batch, 1):
+        print(f"  {i:>3}. {user}")
+
+    print(f"[batch] Following with {config.request_delay}s delay between requests...")
+
+    client = GitHubClient(config)
+    succeeded: list[str] = []
+    failed: list[str] = []
+
+    for i, username in enumerate(batch, 1):
+        ok = await client.follow(username)
+        if ok:
+            succeeded.append(username)
+            print(f"  [{i:>3}/{len(batch)}] ✅ Followed: {username}")
+        else:
+            failed.append(username)
+            print(f"  [{i:>3}/{len(batch)}] ❌ Failed:   {username}")
+        await asyncio.sleep(config.request_delay)
+
+    remaining = fans - set(succeeded)
+    store.save(FANS_FILE, remaining)
+
+    print("\n[batch] === Summary ===")
+    print(f"[batch] Attempted : {len(batch)}")
+    print(f"[batch] Succeeded : {len(succeeded)}")
+    print(f"[batch] Failed    : {len(failed)}")
+    print(f"[batch] Remaining : {len(remaining)}")
