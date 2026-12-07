@@ -6,7 +6,7 @@
 
 <br>
 
-### ⌬ **Last refreshed:** 2026-12-06 23:42 UTC
+### ⌬ **Last refreshed:** 2026-12-07 04:53 UTC
 
 <br>
 
@@ -14,11 +14,11 @@
 
 | Metric | Count | Notes |
 |---|---:|---|
-| Followers | 2293 | people who follow you |
+| Followers | 2294 | people who follow you |
 | Following | 2261 | people you follow |
 | **Ratio (F/F)** | **1.01** | 1.00 = balanced |
 | Fans | 34 | follow you, you don't follow back |
-| Non-followers | 2 | you follow, they don't follow back |
+| Non-followers | 1 | you follow, they don't follow back |
 
 <br>
 
@@ -26,10 +26,10 @@
 
 | File | Last modified |
 |---|---|
-| `followers.json` | 2026-12-06 23:42 UTC |
-| `following.json` | 2026-12-06 23:42 UTC |
-| `fans.json` | 2026-12-06 23:42 UTC |
-| `non_followers.json` | 2026-12-06 23:42 UTC |
+| `followers.json` | 2026-12-07 04:53 UTC |
+| `following.json` | 2026-12-07 04:53 UTC |
+| `fans.json` | 2026-12-07 04:53 UTC |
+| `non_followers.json` | 2026-12-07 04:53 UTC |
 
 <br>
 
