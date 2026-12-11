@@ -6,7 +6,7 @@
 
 <br>
 
-### ⌬ **Last refreshed:** 2026-12-11 04:54 UTC
+### ⌬ **Last refreshed:** 2026-12-11 22:33 UTC
 
 <br>
 
@@ -14,11 +14,11 @@
 
 | Metric | Count | Notes |
 |---|---:|---|
-| Followers | 2295 | people who follow you |
-| Following | 2279 | people you follow |
+| Followers | 2296 | people who follow you |
+| Following | 2283 | people you follow |
 | **Ratio (F/F)** | **1.01** | 1.00 = balanced |
-| Fans | 35 | follow you, you don't follow back |
-| Non-followers | 19 | you follow, they don't follow back |
+| Fans | 34 | follow you, you don't follow back |
+| Non-followers | 21 | you follow, they don't follow back |
 
 <br>
 
@@ -26,14 +26,14 @@
 
 | File | Last modified |
 |---|---|
-| `followers.json` | 2026-12-11 04:54 UTC |
-| `following.json` | 2026-12-11 04:54 UTC |
-| `fans.json` | 2026-12-11 04:54 UTC |
-| `non_followers.json` | 2026-12-11 04:54 UTC |
+| `followers.json` | 2026-12-11 22:33 UTC |
+| `following.json` | 2026-12-11 22:33 UTC |
+| `fans.json` | 2026-12-11 22:33 UTC |
+| `non_followers.json` | 2026-12-11 22:33 UTC |
 
 <br>
 
 ### ＃ Gap
 
 + To reach a **1.00 ratio**, you need to unfollow **0** people.
-+ To make **every fan mutual**, run the follow-batch action for **35** users.
++ To make **every fan mutual**, run the follow-batch action for **34** users.
